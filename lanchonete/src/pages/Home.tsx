@@ -1,23 +1,27 @@
-import {Link} from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import './Home.css'
 
 const Home = () => {
-    const {user} = useAuth();
+    const { user } = useAuth();
 
-    return(
+    console.log("Home - Usuário:", user); // Debug
+
+    return (
         <div className="home-page">
             <header className="home-header">
                 <h1 className="home-title">
                     Bem-vindo à nossa lanchonete!
                 </h1>
-                <p className="home-subtitle">Aqui você encontra os melhores lanches disponíveis</p>
+                <p className="home-subtitle">
+                    Aqui você encontra os melhores lanches disponíveis
+                </p>
             </header>
 
             <main className="home-main">
                 <div className="home-buttons">
                     <Link to="/produtos" className="btn-primary">
-                    Ver produtos
+                        Ver produtos
                     </Link>
 
                     {!user && (
@@ -38,15 +42,15 @@ const Home = () => {
                         </Link>
                     )}
 
-                    {user?.tipoUsuario.nomeTipoUsuario === "Admin" && (
-                        <Link to="/produtos/novo" className="btn-admin">
+                    {user?.tipoUsuario?.nomeTipoUsuario === "Admin" && (
+                        <Link to="/produtos/cadastro" className="btn-admin">
                             Cadastrar Produto
                         </Link>
                     )}
                 </div>
             </main>
         </div>
-    )
+    );
 }
 
 export default Home;

@@ -10,9 +10,14 @@ const Perfil = () => {
     logout();
     navigate("/login");
   };
+  
+  if (!user) {
+    navigate("/login");
+    return null;
+  }
 
   return (
-    <div className="parfil-page">
+    <div className="perfil-page">
       <div className="perfil-container">
         <div className="top-part-perfil">
           <h1>Perfil do Usuário</h1>
@@ -26,8 +31,9 @@ const Perfil = () => {
           <p>
             <strong>Email: </strong> {user?.email}
           </p>
+          
           <p>
-            <strong>Senha: </strong> {user?.senha}
+            <strong>Tipo: </strong> {user?.tipoUsuario.nomeTipoUsuario}
           </p>
 
           <button className="logout-btn" onClick={handleLogout}>

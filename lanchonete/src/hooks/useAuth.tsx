@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 
 export interface TipoUsuario {
     id: number;
@@ -35,16 +35,22 @@ const AuthProvider : React.FC<{ children: React.ReactNode }> = ({
         }
     });
 
-
     const login = (newUser: User) => {
+        console.log("Login realizado:", newUser); // Debug
         setUser(newUser);
         localStorage.setItem("usuarioLogado", JSON.stringify(newUser));
     }
 
     const logout = () => {
+        console.log("Logout realizado"); // Debug
         setUser(null);
         localStorage.removeItem("usuarioLogado");
     }
+
+    // Debug: monitora mudanças no user
+    useEffect(() => {
+        console.log("User state atualizado:", user);
+    }, [user]);
 
     return(
         <AuthContext.Provider value={{user, login, logout}}>
