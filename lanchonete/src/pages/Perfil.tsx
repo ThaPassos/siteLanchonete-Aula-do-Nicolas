@@ -1,10 +1,19 @@
 import { useAuth } from "../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import './Perfil.css'
 
 const Perfil = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    console.log("Perfil - Usuário:", user);
+    if (!user) {
+      console.log("Redirecionando para login...");
+      navigate("/login");
+    }
+  }, [user, navigate]);
 
   const handleLogout = () => {
     logout();
@@ -12,8 +21,7 @@ const Perfil = () => {
   };
   
   if (!user) {
-    navigate("/login");
-    return null;
+    return <div>Carregando...</div>;
   }
 
   return (
@@ -25,15 +33,15 @@ const Perfil = () => {
 
         <div className="perfil-info">
           <p>
-            <strong>Nome: </strong> {user?.nomeUsuario}
+            <strong>Nome: </strong> {user.nomeUsuario}
           </p>
 
           <p>
-            <strong>Email: </strong> {user?.email}
+            <strong>Email: </strong> {user.email}
           </p>
           
           <p>
-            <strong>Tipo: </strong> {user?.tipoUsuario.nomeTipoUsuario}
+            <strong>Tipo: </strong> {user.tipoUsuario?.nomeTipoUsuario || "Usuario"}
           </p>
 
           <button className="logout-btn" onClick={handleLogout}>

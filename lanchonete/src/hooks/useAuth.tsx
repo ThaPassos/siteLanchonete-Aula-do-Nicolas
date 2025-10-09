@@ -21,33 +21,43 @@ interface AuthContextType{
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const AuthProvider : React.FC<{ children: React.ReactNode }> = ({
+export const AuthProvider : React.FC<{ children: React.ReactNode }> = ({
     children, 
 }) => {
     const [user, setUser] = useState<User | null>(() => {
-        const saved = localStorage.getItem("usuarioLogado");
-        if(!saved) return null;
-        try{
+        try {
+            const saved = localStorage.getItem("usuarioLogado");
+            if (!saved) return null;
             return JSON.parse(saved) as User;
-        } catch{
+        } catch (error) {
+            console.error("Erro ao carregar usuário do localStorage:", error);
             localStorage.removeItem("usuarioLogado");
             return null;
         }
     });
 
     const login = (newUser: User) => {
-        console.log("Login realizado:", newUser); // Debug
+        console.log("Login realizado:", newUser);
+        console.log("Tipo de usuário:", newUser.tipoUsuario);
+        console.log("Nome tipo usuário:", newUser.tipoUsuario?.nomeTipoUsuario);
         setUser(newUser);
-        localStorage.setItem("usuarioLogado", JSON.stringify(newUser));
+        try {
+            localStorage.setItem("usuarioLogado", JSON.stringify(newUser));
+        } catch (error) {
+            console.error("Erro ao salvar no localStorage:", error);
+        }
     }
 
     const logout = () => {
-        console.log("Logout realizado"); // Debug
+        console.log("Logout realizado");
         setUser(null);
-        localStorage.removeItem("usuarioLogado");
+        try {
+            localStorage.removeItem("usuarioLogado");
+        } catch (error) {
+            console.error("Erro ao remover do localStorage:", error);
+        }
     }
 
-    // Debug: monitora mudanças no user
     useEffect(() => {
         console.log("User state atualizado:", user);
     }, [user]);
